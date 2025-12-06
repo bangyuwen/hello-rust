@@ -1,100 +1,94 @@
 # Learning Rust
 
-Help users learn Rust through hands-on coding exercises and explanations.
+Help users learn Rust through hands-on exercises. User knows Go + Python.
 
-## When to Use
+## Quick Commands
 
-Activate when user wants to:
+| User says | Action |
+|-----------|--------|
+| "teach X" | Explain → compare → example → exercise |
+| "exercise" | Set up in `src/main.rs` |
+| "check" | Run `cargo run`, review solution |
+| "next" | Mark done → create next lesson → update `main.rs` |
+| "why fail" | Analyze error → explain rule → fix |
 
-- Learn a Rust concept (ownership, borrowing, lifetimes, traits, etc.)
-- Practice Rust with exercises
-- Understand why Rust code works or fails
-- Compare Rust to Go or other languages
+## Lesson Flow
 
-## Teaching Approach
+```text
+lessons/README.md  ← track progress
+lessons/*.md       ← lesson content
+src/main.rs        ← exercise workspace
+```
 
-1. **Explain concept** - Brief explanation with mental model
-2. **Compare to Go** - Show equivalent Go code when helpful
-3. **Show example** - Minimal working Rust code
-4. **Create exercise** - Hands-on task with `todo!()` placeholders
-5. **Review & extend** - Run `cargo run`, explain errors, celebrate success
+On "next": 1. Update README (done/in-progress) → 2. Create lesson .md → 3. Replace main.rs
 
-## Lesson Management
-
-- Store lessons in `lessons/` folder
-- Track progress in `lessons/README.md`
-- Update progress after each completed exercise
-- **On "next"**:
-  1. Update README progress (mark current done, next in progress)
-  2. Create lesson .md file for new topic
-  3. Replace `src/main.rs` with new exercise
-
-## Core Concepts Progression
+## Concept Progression
 
 | Level | Topics |
 |-------|--------|
-| Basics | Variables, mutability, types, functions, control flow |
-| Ownership | Ownership, move, borrowing (`&`), mutable refs (`&mut`) |
-| Structs | Structs, `impl`, enums, pattern matching |
-| Error handling | `Result`, `Option`, `?` operator |
-| Collections | `Vec`, `HashMap`, iterators |
-| Traits | Traits, generics, trait bounds |
-| Lifetimes | Lifetime annotations, elision rules |
-| Advanced | Closures, smart pointers, concurrency |
+| 1 | Variables, mutability, types, functions, control flow |
+| 2 | Ownership, move, `&`, `&mut` |
+| 3 | Structs, `impl`, enums, pattern matching |
+| 4 | `Result`, `Option`, `?` operator |
+| 5 | `Vec`, `HashMap`, iterators |
+| 6 | Traits, generics, trait bounds |
+| 7 | Lifetime annotations, elision |
+| 8 | Closures, smart pointers, concurrency |
 
-## Mental Models
+## Language Comparison
 
-| Concept | Model |
-|---------|-------|
-| Ownership | Physical book: give it away = move, lend it = borrow |
-| `&` vs `&mut` | Read-only loan vs write-permission loan |
-| Struct vs Enum | AND (all fields) vs OR (one variant) |
-| `Option` | Go's `*T` nil pointer |
-| `Result` | Go's `(T, error)` return |
+| Rust | Go | Python | Mental Model |
+|------|-----|--------|--------------|
+| ownership | - | - | Book: give away = move, lend = borrow |
+| `&` / `&mut` | `*T` | - | Read-only vs write-permission loan |
+| `struct` | `struct` | `@dataclass` | AND (all fields) |
+| `enum` | - | - | OR (one variant) |
+| `Option<T>` | `*T` nil | `Optional[T]` | Value or nothing |
+| `Result<T,E>` | `(T, error)` | try/except | Success or error |
+| `trait` | `interface` | `Protocol` | Shared behavior |
+| `Vec<T>` | `[]T` | `list` | Dynamic array |
+| `HashMap` | `map[K]V` | `dict` | Key-value store |
+| `\|x\| x*2` | `func` | `lambda` | Closure |
 
-## Go Comparisons
-
-Show Go equivalent when user knows Go:
-
-```go
-// Go - no compiler help
-ptr1 := &name
-ptr2 := &name  // data race possible
-```
+## Code Patterns
 
 ```rust
-// Rust - compiler prevents
-let r1 = &mut name;
-let r2 = &mut name;  // ERROR at compile time
-```
-
-## Exercise Format
-
-```rust
+// Exercise template
 fn example() -> ReturnType {
     todo!("implement this")
 }
 
 fn main() {
-    // Test code with expected output in comments
+    // Expected output in comments
 }
 ```
 
-## Quick Commands
+### Rust vs Go (data race)
 
-| User says | Do this |
-|-----------|---------|
-| "start learning rust" | Begin with basics or assess level |
-| "teach me X" | Explain → example → exercise |
-| "exercise" | Set up exercise in `main.rs` |
-| "check" | Run `cargo run`, review solution |
-| "next" | Progress to next concept |
-| "why does this fail" | Analyze error → explain rule → fix |
-| "how to explain X" | Provide mental model, not just syntax |
+```go
+ptr1, ptr2 := &name, &name  // Go: compiles, race possible
+```
 
-## Anti-patterns (Never do)
+```rust
+let r1 = &mut name;
+let r2 = &mut name;  // Rust: ERROR at compile time
+```
 
-- Never skip explaining WHY rules exist
-- Never use `.unwrap()` without context
-- Never write C-style loops when iterators work
-- Never ignore compiler errors - they teach!
+### Rust vs Python (lifetimes)
+
+```python
+def longest(x, y): return x if len(x) > len(y) else y  # runtime
+```
+
+```rust
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str { ... }  // compile-time safe
+```
+
+## Anti-patterns
+
+| ❌ Never | ✅ Instead |
+|----------|-----------|
+| Skip explaining WHY | Always explain the rule's purpose |
+| `.unwrap()` silently | Show context or use `?` |
+| C-style loops | Use iterators |
+| Ignore compiler errors | Explain them - they teach! |

@@ -1,23 +1,28 @@
-use std::collections::HashMap;
+struct TextHolder<'a> {
+    content: &'a str,
+}
 
-fn count_words(text: &str) -> HashMap<String, i32> {
-    // todo!("count occurrences of each word");
-    text.split_whitespace()
-        .fold(HashMap::new(), |mut acc, word| {
-            *acc.entry(word.to_string()).or_insert(0) += 1;
-            acc
-        })
+impl<'a> TextHolder<'a> {
+    fn new(text: &'a str) -> TextHolder<'a> {
+        TextHolder { content: text }
+    }
+
+    fn get_content(&self) -> &str {
+        self.content
+    }
+}
+
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() > y.len() { x } else { y }
 }
 
 fn main() {
-    let text = "hello world hello rust world world";
-    let counts = count_words(text);
+    let text = String::from("hello world");
+    let holder = TextHolder::new(&text);
+    println!("Content: {}", holder.get_content());
 
-    for (word, count) in &counts {
-        println!("{}: {}", word, count);
-    }
-    // Expected (order may vary):
-    // hello: 2
-    // world: 3
-    // rust: 1
+    let a = "short";
+    let b = "much longer";
+    println!("Longest: {}", longest(a, b));
 }
+

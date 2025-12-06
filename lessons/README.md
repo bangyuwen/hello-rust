@@ -8,9 +8,9 @@
 | [02-ownership](02-ownership.md) | Ownership, borrowing, references | Done |
 | [03-structs-enums](03-structs-enums.md) | Structs, enums, pattern matching | Done |
 | [04-error-handling](04-error-handling.md) | Result, Option, ? operator | Done |
-| [05-collections](05-collections.md) | Vec, HashMap, iterators | In Progress |
-| 06-traits | Traits, generics | Planned |
-| 07-lifetimes | Lifetime annotations | Planned |
+| [05-collections](05-collections.md) | Vec, HashMap, iterators | Done |
+| [06-traits](06-traits.md) | Traits, generics | Done |
+| [07-lifetimes](07-lifetimes.md) | Lifetime annotations | In Progress |
 | 08-modules | Modules, crates, visibility | Planned |
 
 ## How to Use
